@@ -7,6 +7,12 @@ def valid_time(value):
     """Quote timestamps are finite, positive UTC seconds (bool is rejected)."""
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
+def check_tolerance(value):
+    """Grace period in seconds: finite and non-negative (bool rejected)."""
+    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError("invalid tolerance")
+    return value
+
 def valid_price(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
@@ -52,6 +58,7 @@ class Observation:
         return self.entry.utc + self.horizon
 
     def observe(self, quote: Quote, tolerance=5):
+        check_tolerance(tolerance)
         if self.outcome != Outcome.PENDING:
             return self.outcome
         if (quote.market, quote.pair) != (self.market, self.pair):
@@ -68,6 +75,7 @@ class Observation:
         return self.outcome
 
     def finish_without_evidence(self, now, tolerance=5):
+        check_tolerance(tolerance)
         if not valid_time(now):
             return self.outcome
         if self.outcome == Outcome.PENDING and now > self.expiry + tolerance:

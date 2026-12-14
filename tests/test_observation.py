@@ -65,4 +65,14 @@ class TimeContractTests(unittest.TestCase):
         for bad in (float("nan"), float("inf")):
             self.assertEqual(self.make().finish_without_evidence(bad), Outcome.PENDING)
 
+    def test_invalid_tolerance_rejected(self):
+        for bad in (float("nan"), float("inf"), -1, True, "5"):
+            with self.subTest(bad=bad):
+                o = self.make()
+                with self.assertRaises(ValueError):
+                    o.observe(Quote("OTC", "PAIR-A", 1060, 101), tolerance=bad)
+                with self.assertRaises(ValueError):
+                    o.finish_without_evidence(1066, tolerance=bad)
+                self.assertEqual(o.outcome, Outcome.PENDING)
+
 if __name__ == "__main__": unittest.main()

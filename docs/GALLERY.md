@@ -1,10 +1,10 @@
 # R4.20 · Telegram Mini App
 
-[English](../README.md) · [Русский](../README.ru.md) · [MP4](../video/demo_r420.mp4)
+[English](../README.md) · [Русский](../README_RU.md) · [MP4](../video/demo_r420.mp4)
 
-Original interface captures. Settings shows an older component version. Home identifies R4.20. The statistics screen shows filters. Demo outcomes cannot establish profitability.
+Original interface captures from a manual run of the private R4.20 prototype by the owner on 13 Dec 2026 (including incoming OTC quotes). Settings shows an older component version label. The 68 % / 79 % values are technical scores of single virtual observations, not probabilities; the WIN outcomes are single interface examples, not statistics. The [offline demo](../demo/index.html) shows WIN, LOSS and DRAW on fictional data.
 
-Снимки интерфейса приложения. В настройках видна более ранняя версия компонента. На главной указана R4.20. Экран статистики показывает фильтры. Демонстрационные исходы не подтверждают доходность.
+Снимки интерфейса закрытого прототипа R4.20 при ручном запуске владельцем 13.12.2026 (в том числе с поступавшими котировками OTC). В настройках видна метка более ранней версии компонента. Значения 68 % / 79 % — технические индексы отдельных виртуальных наблюдений, а не вероятности; показанные WIN — единичные примеры интерфейса, а не статистика. [Офлайн-демо](../demo/index.html) показывает WIN, LOSS и DRAW на вымышленных данных.
 
 | Home · Главная | OTC pairs · Пары OTC |
 |---|---|
